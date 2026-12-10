@@ -1,10 +1,10 @@
 import React from 'react'
-import { Globe, Youtube, Github, Mail, MessageCircle } from 'lucide-react'
+import { Search as GoogleIcon, Video as YouTubeIcon, Code2 as GitHubIcon, Mail, MessageCircle } from 'lucide-react'
 
 const shortcuts = [
-  { name: 'Google', url: 'https://www.google.com', icon: <Globe size={32} /> },
-  { name: 'YouTube', url: 'https://www.youtube.com', icon: <Youtube size={32} /> },
-  { name: 'GitHub', url: 'https://github.com', icon: <Github size={32} /> },
+  { name: 'Google', url: 'https://www.google.com', icon: <GoogleIcon size={32} /> },
+  { name: 'YouTube', url: 'https://www.youtube.com', icon: <YouTubeIcon size={32} /> },
+  { name: 'GitHub', url: 'https://github.com', icon: <GitHubIcon size={32} /> },
   { name: 'Gmail', url: 'https://mail.google.com', icon: <Mail size={32} /> },
   { name: 'ChatGPT', url: 'https://chat.openai.com', icon: <MessageCircle size={32} /> }
 ]
