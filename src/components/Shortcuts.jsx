@@ -14,7 +14,7 @@ export default function Shortcuts() {
     <div className="shortcuts-container">
       <div className="shortcuts">
         {shortcuts.map((s,i)=>(
-          <a key={i} href={s.url} target='_blank' rel='noopener noreferrer' title={s.name} className='shortcut'>
+          <a key={i} href={s.url} target='_blank' rel='noopener noreferrer' title={s.name} className='shortcut-card'>
             {s.icon}
             <span>{s.name}</span>
           </a>
