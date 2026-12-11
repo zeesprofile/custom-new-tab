@@ -1,16 +1,12 @@
 
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import {
-  Search as GoogleIcon,
-  Video as YouTubeIcon,
-  Code2 as GitHubIcon,
-  Mail,
-  MessageCircle,
-  Globe,
   Plus,
   Pencil,
   Trash2,
+  X,
+  Globe,
 } from 'lucide-react';
 
 const DEFAULT_SHORTCUTS = [
@@ -18,328 +14,269 @@ const DEFAULT_SHORTCUTS = [
     id: 'google',
     name: 'Google',
     url: 'https://www.google.com',
-    icon: 'google',
+    icon: 'G',
   },
   {
     id: 'youtube',
     name: 'YouTube',
     url: 'https://www.youtube.com',
-    icon: 'youtube',
+    icon: '▶',
   },
   {
     id: 'github',
     name: 'GitHub',
     url: 'https://github.com',
-    icon: 'github',
+    icon: 'GH',
   },
   {
     id: 'gmail',
     name: 'Gmail',
     url: 'https://mail.google.com',
-    icon: 'gmail',
+    icon: 'M',
   },
   {
     id: 'chatgpt',
     name: 'ChatGPT',
     url: 'https://chatgpt.com',
-    icon: 'chatgpt',
+    icon: 'AI',
   },
 ];
 
-const STORAGE_KEY = 'custom-shortcuts';
+const STORAGE_KEY = 'customShortcuts';
 
-const ICONS = {
-  google: GoogleIcon,
-  youtube: YouTubeIcon,
-  github: GitHubIcon,
-  gmail: Mail,
-  chatgpt: MessageCircle,
-  globe: Globe,
-};
-
-// Load saved shortcuts
-function getInitialShortcuts() {
+function loadCustomShortcuts() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
 
-    if (saved) {
-      const parsed = JSON.parse(saved);
+    if (!saved) return [];
 
-      if (
-        Array.isArray(parsed) &&
-        parsed.every(
-          (item) =>
-            item &&
-            typeof item.id === 'string' &&
-            typeof item.name === 'string' &&
-            typeof item.url === 'string' &&
-            typeof item.icon === 'string'
-        )
-      ) {
-        return parsed;
-      }
-    }
-  } catch (error) {
-    console.error('Could not load shortcuts:', error);
+    const parsed = JSON.parse(saved);
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.error('Could not load shortcuts:', err);
+    return [];
   }
+}
 
-  return DEFAULT_SHORTCUTS;
+function normalizeUrl(value) {
+  const trimmed = value.trim();
+
+  if (!trimmed) return '';
+
+  return /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
 }
 
 export default function Shortcuts() {
-  const [shortcuts, setShortcuts] = useState(getInitialShortcuts);
+  const [customShortcuts, setCustomShortcuts] = useState(
+    loadCustomShortcuts
+  );
 
-  const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
-
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
 
-  // Save shortcuts whenever they change
-  useEffect(() => {
+  const shortcuts = [
+    ...DEFAULT_SHORTCUTS,
+    ...customShortcuts,
+  ];
+
+  function saveShortcuts(updated) {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify(shortcuts)
+        JSON.stringify(updated)
       );
-    } catch (storageError) {
-      console.error('Could not save shortcuts:', storageError);
+
+      setCustomShortcuts(updated);
+      setError('');
+    } catch (err) {
+      console.error('Could not save shortcuts:', err);
+      setError('Could not save your shortcuts.');
     }
-  }, [shortcuts]);
+  }
 
-  // Open the form for adding a shortcut
-  function openAddForm() {
-    setEditingId(null);
+  function resetForm() {
     setName('');
     setUrl('');
-    setError('');
-    setFormOpen(true);
-  }
-
-  // Open the form for editing a shortcut
-  function openEditForm(shortcut) {
-    setEditingId(shortcut.id);
-    setName(shortcut.name);
-    setUrl(shortcut.url);
-    setError('');
-    setFormOpen(true);
-  }
-
-  // Close the form
-  function closeForm() {
-    setFormOpen(false);
     setEditingId(null);
-    setName('');
-    setUrl('');
     setError('');
   }
 
-  // Add or update a shortcut
   function handleSubmit(event) {
     event.preventDefault();
 
     const trimmedName = name.trim();
-    let trimmedUrl = url.trim();
+    const normalizedUrl = normalizeUrl(url);
 
-    if (!trimmedName || !trimmedUrl) {
-      setError('Please enter both a name and a website URL.');
+    if (!trimmedName || !normalizedUrl) {
+      setError('Please enter both a name and a URL.');
       return;
     }
-
-    if (trimmedName.length > 25) {
-      setError('Name must be 25 characters or less.');
-      return;
-    }
-
-    // Add HTTPS if the user did not enter a protocol
-    if (!/^https?:\/\//i.test(trimmedUrl)) {
-      trimmedUrl = `https://${trimmedUrl}`;
-    }
-
-    // Validate the URL
-    let parsedUrl;
 
     try {
-      parsedUrl = new URL(trimmedUrl);
+      const parsedUrl = new URL(normalizedUrl);
+
+      if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+        setError('Please enter a valid website URL.');
+        return;
+      }
     } catch {
       setError('Please enter a valid website URL.');
       return;
     }
 
-    if (
-      parsedUrl.protocol !== 'https:' &&
-      parsedUrl.protocol !== 'http:'
-    ) {
-      setError('Only HTTP and HTTPS website links are allowed.');
-      return;
-    }
-
-    const finalUrl = parsedUrl.href;
-
     if (editingId) {
-      setShortcuts((current) =>
-        current.map((shortcut) =>
-          shortcut.id === editingId
-            ? {
-                ...shortcut,
-                name: trimmedName,
-                url: finalUrl,
-              }
-            : shortcut
-        )
+      const updated = customShortcuts.map((shortcut) =>
+        shortcut.id === editingId
+          ? {
+              ...shortcut,
+              name: trimmedName,
+              url: normalizedUrl,
+              icon: trimmedName.charAt(0).toUpperCase(),
+            }
+          : shortcut
       );
+
+      saveShortcuts(updated);
     } else {
       const newShortcut = {
         id: crypto.randomUUID(),
         name: trimmedName,
-        url: finalUrl,
-        icon: 'globe',
+        url: normalizedUrl,
+        icon: trimmedName.charAt(0).toUpperCase(),
       };
 
-      setShortcuts((current) => [...current, newShortcut]);
+      saveShortcuts([
+        ...customShortcuts,
+        newShortcut,
+      ]);
     }
 
-    closeForm();
+    resetForm();
   }
 
-  // Delete a shortcut
+  function handleEdit(shortcut) {
+    setEditingId(shortcut.id);
+    setName(shortcut.name);
+    setUrl(shortcut.url);
+    setError('');
+  }
+
   function handleDelete(id) {
-    const confirmed = window.confirm(
-      'Are you sure you want to delete this shortcut?'
+    const updated = customShortcuts.filter(
+      (shortcut) => shortcut.id !== id
     );
 
-    if (!confirmed) return;
-
-    setShortcuts((current) =>
-      current.filter((shortcut) => shortcut.id !== id)
-    );
+    saveShortcuts(updated);
 
     if (editingId === id) {
-      closeForm();
+      resetForm();
     }
   }
 
   return (
-    <div className="shortcuts-container">
-
-      {/* Shortcut cards */}
+    <div className="shortcuts-section">
       <div className="shortcuts">
-        {shortcuts.map((shortcut) => {
-          const Icon = ICONS[shortcut.icon] || Globe;
-
-          return (
-            <div
-              className="shortcut-item"
-              key={shortcut.id}
+        {shortcuts.map((shortcut) => (
+          <div className="shortcut-item" key={shortcut.id}>
+            <a
+              className="shortcut"
+              href={shortcut.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={shortcut.name}
             >
-              <a
-                href={shortcut.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={shortcut.name}
-                className="shortcut-card"
-              >
-                <Icon size={32} />
-                <span>{shortcut.name}</span>
-              </a>
+              <span className="shortcut-icon">
+                {shortcut.icon || <Globe size={24} />}
+              </span>
 
+              <span className="shortcut-name">
+                {shortcut.name}
+              </span>
+            </a>
+
+            {!DEFAULT_SHORTCUTS.some(
+              (item) => item.id === shortcut.id
+            ) && (
               <div className="shortcut-actions">
                 <button
                   type="button"
-                  className="shortcut-edit-btn"
-                  onClick={() => openEditForm(shortcut)}
-                  title="Edit shortcut"
+                  onClick={() => handleEdit(shortcut)}
                   aria-label={`Edit ${shortcut.name}`}
+                  title="Edit shortcut"
                 >
-                  <Pencil size={13} />
+                  <Pencil size={14} />
                 </button>
 
                 <button
                   type="button"
-                  className="shortcut-delete-btn"
                   onClick={() => handleDelete(shortcut.id)}
-                  title="Delete shortcut"
                   aria-label={`Delete ${shortcut.name}`}
+                  title="Delete shortcut"
                 >
-                  <Trash2 size={13} />
+                  <Trash2 size={14} />
                 </button>
               </div>
-            </div>
-          );
-        })}
+            )}
+          </div>
+        ))}
       </div>
 
-      {/* Add shortcut button */}
-      {!formOpen && (
-        <button
-          type="button"
-          className="add-shortcut-btn"
-          onClick={openAddForm}
-        >
-          <Plus size={18} />
-          Add Shortcut
-        </button>
-      )}
+      <div className="shortcut-manager">
+        <h3>
+          {editingId ? 'Edit Shortcut' : 'Add Shortcut'}
+        </h3>
 
-      {/* Add/Edit shortcut form */}
-      {formOpen && (
-        <form
-          className="shortcut-form"
-          onSubmit={handleSubmit}
-        >
-          <h3>
-            {editingId ? 'Edit Shortcut' : 'Add Shortcut'}
-          </h3>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Website name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            maxLength={30}
+          />
 
-          <label>
-            Website Name
+          <input
+            type="text"
+            placeholder="Website URL"
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
+          />
 
-            <input
-              type="text"
-              placeholder="e.g. Netflix"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              maxLength={25}
-              autoFocus
-            />
-          </label>
+          <div className="shortcut-form-actions">
+            <button type="submit">
+              {editingId ? (
+                'Save Changes'
+              ) : (
+                <>
+                  <Plus size={16} />
+                  Add Shortcut
+                </>
+              )}
+            </button>
 
-          <label>
-            Website URL
-
-            <input
-              type="text"
-              placeholder="e.g. https://www.netflix.com"
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-            />
-          </label>
+            {editingId && (
+              <button
+                type="button"
+                onClick={resetForm}
+              >
+                <X size={16} />
+                Cancel
+              </button>
+            )}
+          </div>
 
           {error && (
             <p className="shortcut-error" role="alert">
               {error}
             </p>
           )}
-
-          <div className="shortcut-form-actions">
-            <button
-              type="button"
-              className="shortcut-cancel-btn"
-              onClick={closeForm}
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="shortcut-save-btn"
-            >
-              {editingId ? 'Save Changes' : 'Add Shortcut'}
-            </button>
-          </div>
         </form>
-      )}
+      </div>
     </div>
   );
 }

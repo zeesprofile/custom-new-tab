@@ -1,0 +1,13 @@
+
+{
+  "manifest_version": 3,
+  "name": "Custom New Tab Dashboard",
+  "version": "1.0.0",
+  "description": "A beautiful customizable new tab dashboard with clock, weather, search, shortcuts and wallpapers.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "host_permissions": [
+    "https://api.open-meteo.com/*"
+  ]
+}

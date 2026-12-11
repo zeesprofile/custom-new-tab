@@ -1,21 +1,34 @@
-import React, { useState } from 'react'
-import { Search as SearchIcon } from 'lucide-react'
+
+import { Search } from 'lucide-react';
 
 export default function SearchBar() {
-  const [query, setQuery] = useState('')
+  function handleSearch(event) {
+    event.preventDefault();
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    if (!query.trim()) return
-    const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`
-    window.open(url, '_blank')
-    setQuery('')
+    const query = event.currentTarget.elements.search.value.trim();
+
+    if (!query) return;
+
+    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+
+    window.location.href = searchUrl;
   }
 
   return (
-    <form onSubmit={handleSubmit} className="search-bar">
-      <SearchIcon size={20} />
-      <input type="text" value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="Search Google…" aria-label="Search" />
+    <form className="search-bar" onSubmit={handleSearch}>
+      <Search size={22} />
+
+      <input
+        type="search"
+        name="search"
+        placeholder="Search Google or enter a URL..."
+        autoComplete="off"
+        aria-label="Search Google"
+      />
+
+      <button type="submit" aria-label="Search">
+        Search
+      </button>
     </form>
-  )
+  );
 }
