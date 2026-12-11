@@ -62,19 +62,23 @@ function getWeatherInfo(code, isDay) {
 }
 
 export default function Weather() {
+  const geolocationAvailable =
+    typeof navigator !== 'undefined' &&
+    'geolocation' in navigator;
+
   const [coordinates, setCoordinates] = useState(null);
   const [weather, setWeather] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(geolocationAvailable);
+  const [error, setError] = useState(
+    geolocationAvailable
+      ? ''
+      : 'Your browser does not support location access.'
+  );
   const [refreshKey, setRefreshKey] = useState(0);
 
   // Get the user's location
   useEffect(() => {
-    if (!navigator.geolocation) {
-      setError('Your browser does not support location access.');
-      setLoading(false);
-      return;
-    }
+    if (!geolocationAvailable) return;
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -102,7 +106,7 @@ export default function Weather() {
         maximumAge: 600000,
       }
     );
-  }, []);
+  }, [geolocationAvailable]);
 
   // Fetch weather from Open-Meteo
   useEffect(() => {
@@ -159,7 +163,10 @@ export default function Weather() {
     fetchWeather();
 
     // Automatically refresh every 30 minutes
-    const interval = setInterval(fetchWeather, 30 * 60 * 1000);
+    const interval = setInterval(
+      fetchWeather,
+      30 * 60 * 1000
+    );
 
     return () => {
       active = false;
@@ -174,14 +181,14 @@ export default function Weather() {
       return;
     }
 
-    setLoading(true);
-    setError('');
-
-    if (!navigator.geolocation) {
+    if (!geolocationAvailable) {
       setError('Your browser does not support location access.');
       setLoading(false);
       return;
     }
+
+    setLoading(true);
+    setError('');
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -191,7 +198,9 @@ export default function Weather() {
         });
       },
       () => {
-        setError('Location unavailable. Please allow location access.');
+        setError(
+          'Location unavailable. Please allow location access.'
+        );
         setLoading(false);
       },
       {
@@ -236,7 +245,10 @@ export default function Weather() {
 
       {loading && !weather ? (
         <div className="weather-message">
-          <RefreshCw size={24} className="weather-spinning" />
+          <RefreshCw
+            size={24}
+            className="weather-spinning"
+          />
           <p>Getting your local weather...</p>
         </div>
       ) : error && !weather ? (

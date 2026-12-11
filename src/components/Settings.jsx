@@ -1,5 +1,6 @@
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
 import {
   Settings as SettingsIcon,
   Upload,
@@ -8,6 +9,7 @@ import {
 } from 'lucide-react';
 
 import { THEMES } from '../theme.js';
+
 import {
   saveWallpaper,
   getWallpapers,
@@ -61,6 +63,9 @@ export default function Settings({
   useEffect(() => {
     let active = true;
 
+    // Capture the Set for safe cleanup
+    const urlsToRevoke = objectUrls.current;
+
     async function loadWallpapers() {
       try {
         const savedWallpapers = await getWallpapers();
@@ -70,7 +75,7 @@ export default function Settings({
         const loaded = savedWallpapers.map((wallpaper) => {
           const url = URL.createObjectURL(wallpaper.image);
 
-          objectUrls.current.add(url);
+          urlsToRevoke.add(url);
 
           return {
             ...wallpaper,
@@ -93,11 +98,11 @@ export default function Settings({
     return () => {
       active = false;
 
-      objectUrls.current.forEach((url) => {
+      urlsToRevoke.forEach((url) => {
         URL.revokeObjectURL(url);
       });
 
-      objectUrls.current.clear();
+      urlsToRevoke.clear();
     };
   }, []);
 
