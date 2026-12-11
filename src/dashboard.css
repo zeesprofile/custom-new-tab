@@ -40,6 +40,7 @@ body {
 }
 
 /* Dark wallpaper overlay */
+
 .overlay {
   position: absolute;
   inset: 0;
@@ -155,6 +156,14 @@ body {
   gap: 1rem;
 }
 
+/* Individual shortcut wrapper */
+
+.shortcut-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
 .shortcut-card {
   display: flex;
   flex-direction: column;
@@ -184,6 +193,198 @@ body {
   background: rgba(255, 255, 255, 0.22);
   border-color: rgba(255, 255, 255, 0.48);
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* Shortcut management controls */
+
+.shortcut-actions {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shortcut-item:hover .shortcut-actions,
+.shortcut-item:focus-within .shortcut-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.shortcut-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  color: #fff;
+  background: rgba(25, 25, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shortcut-actions button:hover {
+  transform: scale(1.12);
+}
+
+.shortcut-actions .shortcut-edit-btn:hover {
+  background: rgba(65, 130, 230, 0.9);
+}
+
+.shortcut-actions .shortcut-delete-btn:hover {
+  background: rgba(220, 65, 65, 0.9);
+}
+
+/* Add shortcut button */
+
+.add-shortcut-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  margin: 1.3rem auto 0;
+  padding: 0.65rem 1.1rem;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.add-shortcut-btn:hover {
+  background: rgba(255, 255, 255, 0.23);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Shortcut form */
+
+.shortcut-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: min(360px, 90vw);
+  margin: 1.2rem auto 0;
+  padding: 1.2rem;
+  color: #fff;
+  text-align: left;
+  background: rgba(20, 20, 25, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  animation: fadeIn 0.2s ease both;
+}
+
+.shortcut-form h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.shortcut-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.shortcut-form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.7rem 0.85rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  outline: none;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.shortcut-form input::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.shortcut-form input:focus {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(185, 216, 255, 0.8);
+}
+
+.shortcut-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.shortcut-form-actions button {
+  min-height: 38px;
+  padding: 0.55rem 1rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shortcut-form-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.shortcut-save-btn {
+  background: rgba(70, 130, 220, 0.75);
+}
+
+.shortcut-save-btn:hover {
+  background: rgba(70, 130, 220, 1);
+}
+
+.shortcut-cancel-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.shortcut-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.shortcut-error {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  color: #ffaaaa;
+  font-size: 0.8rem;
+  background: rgba(255, 70, 70, 0.12);
+  border: 1px solid rgba(255, 100, 100, 0.2);
+  border-radius: 9px;
 }
 
 /* =================================
@@ -224,8 +425,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  width: min(320px, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
   min-width: 180px;
   padding: 1.2rem;
+  overflow-y: auto;
   color: #fff;
   background: rgba(20, 20, 25, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -233,11 +437,15 @@ body {
   backdrop-filter: blur(24px) saturate(150%);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
 }
 
 .settings-panel h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 .settings-panel ul {
@@ -261,109 +469,6 @@ body {
   color: #b9d8ff;
 }
 
-/* =================================
-   PREMIUM ANIMATIONS
-================================= */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.greeting {
-  animation: fadeInUp 0.8s ease both;
-}
-
-.clock-container {
-  animation: fadeInUp 0.9s ease 0.1s both;
-}
-
-.search-bar {
-  animation: fadeInUp 0.9s ease 0.2s both;
-}
-
-.shortcuts-container {
-  animation: fadeInUp 0.9s ease 0.3s both;
-}
-
-.settings-panel {
-  animation: fadeIn 0.2s ease both;
-}
-
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
-
-@media (max-width: 600px) {
-  .main-content {
-    gap: 1.25rem;
-    padding: 5rem 1rem 2rem;
-  }
-
-  .clock {
-    letter-spacing: -1px;
-  }
-
-  .shortcuts {
-    gap: 0.7rem;
-  }
-
-  .shortcut-card {
-    width: 85px;
-    min-height: 90px;
-  }
-
-  .settings {
-    right: 1rem;
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-
-/* =================================
-   PREMIUM CUSTOM WALLPAPER SETTINGS
-================================= */
-
-.settings-panel {
-  width: min(320px, calc(100vw - 2rem));
-  max-height: calc(100vh - 6rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-}
-
-.settings-panel h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-
 /* Built-in theme buttons */
 
 .theme-option {
@@ -378,7 +483,7 @@ body {
   padding-left: 0.6rem;
 }
 
-/* Section divider */
+/* Settings divider */
 
 .settings-divider {
   width: 100%;
@@ -387,7 +492,7 @@ body {
   background: rgba(255, 255, 255, 0.16);
 }
 
-/* Upload button */
+/* Upload wallpaper button */
 
 .upload-wallpaper-btn {
   display: flex;
@@ -478,7 +583,7 @@ body {
   border-radius: 7px;
 }
 
-/* Delete button */
+/* Delete wallpaper button */
 
 .settings-panel .delete-wallpaper-btn {
   display: flex;
@@ -500,7 +605,7 @@ body {
   background: rgba(255, 75, 75, 0.14);
 }
 
-/* Empty collection */
+/* Empty wallpaper collection */
 
 .empty-wallpapers {
   display: flex;
@@ -518,7 +623,7 @@ body {
   font-size: 0.8rem;
 }
 
-/* Upload errors */
+/* Wallpaper upload errors */
 
 .wallpaper-error {
   margin: 0.3rem 0 0;
@@ -533,19 +638,359 @@ body {
 
 /* Keyboard accessibility */
 
-.settings-panel button:focus-visible {
+.settings-panel button:focus-visible,
+.shortcut-form button:focus-visible,
+.shortcut-form input:focus-visible,
+.add-shortcut-btn:focus-visible,
+.shortcut-actions button:focus-visible {
   outline: 2px solid rgba(185, 216, 255, 0.9);
   outline-offset: 3px;
 }
 
-/* Mobile settings */
+/* =================================
+   PREMIUM ANIMATIONS
+================================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.greeting {
+  animation: fadeInUp 0.8s ease both;
+}
+
+.clock-container {
+  animation: fadeInUp 0.9s ease 0.1s both;
+}
+
+.search-bar {
+  animation: fadeInUp 0.9s ease 0.2s both;
+}
+
+.shortcuts-container {
+  animation: fadeInUp 0.9s ease 0.3s both;
+}
+
+.settings-panel {
+  animation: fadeIn 0.2s ease both;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 600px) {
+  .main-content {
+    gap: 1.25rem;
+    padding: 5rem 1rem 2rem;
+  }
+
+  .clock {
+    letter-spacing: -1px;
+  }
+
+  .shortcuts {
+    gap: 0.7rem;
+  }
+
+  .shortcut-card {
+    width: 85px;
+    min-height: 90px;
+  }
+
+  .shortcut-actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  .shortcut-actions button {
+    width: 25px;
+    height: 25px;
+  }
+
+  .shortcut-form {
+    width: min(360px, 92vw);
+  }
+
+  .settings {
+    right: 1rem;
+  }
+
   .settings-panel {
     max-height: calc(100vh - 5.5rem);
   }
 
   .custom-wallpaper-list {
     max-height: 200px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   LIVE WEATHER WIDGET
+======================================== */
+
+.weather-widget {
+  width: min(100% - 32px, 390px);
+  margin: 24px auto;
+  padding: 20px 22px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+  animation: weatherFadeIn 0.5s ease both;
+}
+
+.weather-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.weather-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.weather-refresh-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.weather-refresh-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+  transform: rotate(25deg);
+}
+
+.weather-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 95px;
+}
+
+.weather-temperature > span {
+  display: block;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -3px;
+}
+
+.weather-temperature p {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+}
+
+.weather-main-icon {
+  color: #ffe49a;
+  filter: drop-shadow(0 3px 12px rgba(255, 220, 120, 0.25));
+}
+
+.weather-high-low {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.weather-divider {
+  height: 1px;
+  margin: 18px 0;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.weather-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.weather-detail > svg {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.weather-detail div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.weather-detail span {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.weather-detail strong {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weather-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 8px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.weather-message p {
+  max-width: 280px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.weather-retry-btn {
+  padding: 8px 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.weather-retry-btn:hover {
+  background: rgba(255, 255, 255, 0.27);
+}
+
+.weather-update-error {
+  margin: 14px 0 0;
+  color: #ffe0a3;
+  font-size: 11px;
+  text-align: center;
+}
+
+.weather-spinning {
+  animation: weatherSpin 1.2s linear infinite;
+}
+
+@keyframes weatherSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes weatherFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Weather widget on smaller screens */
+@media (max-width: 480px) {
+  .weather-widget {
+    width: calc(100% - 24px);
+    margin: 18px auto;
+    padding: 18px;
+  }
+
+  .weather-temperature > span {
+    font-size: 48px;
+  }
+
+  .weather-main-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .weather-details {
+    gap: 6px;
+  }
+
+  .weather-detail {
+    gap: 5px;
+  }
+
+  .weather-detail > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .weather-detail strong {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-widget {
+    animation: none;
+  }
+
+  .weather-spinning {
+    animation-duration: 3s;
   }
 }

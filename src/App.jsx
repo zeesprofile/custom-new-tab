@@ -1,10 +1,13 @@
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+
 import Greeting from './components/Greeting.jsx';
 import Clock from './components/Clock.jsx';
+import Weather from './components/Weather.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import Shortcuts from './components/Shortcuts.jsx';
 import Settings from './components/Settings.jsx';
+
 import { THEMES } from './theme.js';
 import { getWallpapers } from './wallpaperStorage.js';
 
@@ -99,6 +102,7 @@ export default function App() {
       <main className="main-content">
         <Greeting />
         <Clock />
+        <Weather />
         <SearchBar />
         <Shortcuts />
       </main>
