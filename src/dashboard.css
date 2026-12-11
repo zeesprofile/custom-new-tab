@@ -1,4 +1,8 @@
-/* Full-screen dashboard */
+
+/* =================================
+   FULL-SCREEN DASHBOARD
+================================= */
+
 * {
   box-sizing: border-box;
 }
@@ -44,7 +48,10 @@ body {
   pointer-events: none;
 }
 
-/* Main dashboard content */
+/* =================================
+   MAIN CONTENT
+================================= */
+
 .main-content {
   position: relative;
   z-index: 1;
@@ -85,26 +92,34 @@ body {
   font-size: 1.15rem;
 }
 
-/* Google search */
+/* =================================
+   PREMIUM GLASS SEARCH BAR
+================================= */
+
 .search-bar {
   display: flex;
   align-items: center;
   width: min(600px, 90%);
-  min-height: 58px;
-  padding: 0.85rem 1.25rem;
+  min-height: 60px;
+  padding: 0.9rem 1.4rem;
   color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: background 0.25s, border-color 0.25s;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.search-bar:focus-within,
-.search-bar:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.45);
+.search-bar:hover,
+.search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.19);
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 10px 38px rgba(0, 0, 0, 0.2);
 }
 
 .search-bar input {
@@ -122,7 +137,10 @@ body {
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Shortcuts */
+/* =================================
+   SHORTCUTS
+================================= */
+
 .shortcuts-container {
   width: 100%;
   max-width: 800px;
@@ -148,21 +166,30 @@ body {
   padding: 1rem 0.5rem;
   color: #fff;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 18px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.25s, background 0.25s, border-color 0.25s;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .shortcut-card:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-6px) scale(1.04);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
 }
 
-/* Settings */
+/* =================================
+   SETTINGS
+================================= */
+
 .settings {
   position: absolute;
   top: 1.25rem;
@@ -180,12 +207,14 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
 }
 
 .settings-btn:hover {
   background: rgba(255, 255, 255, 0.28);
-  transform: rotate(30deg);
+  transform: rotate(45deg);
 }
 
 .settings-panel {
@@ -195,14 +224,15 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  min-width: 170px;
-  padding: 1rem;
+  min-width: 180px;
+  padding: 1.2rem;
   color: #fff;
-  background: rgba(20, 20, 25, 0.85);
+  background: rgba(20, 20, 25, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 14px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
 }
 
 .settings-panel h3 {
@@ -224,13 +254,63 @@ body {
   background: transparent;
   border: none;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .settings-panel button:hover {
   color: #b9d8ff;
 }
 
-/* Mobile layout */
+/* =================================
+   PREMIUM ANIMATIONS
+================================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.greeting {
+  animation: fadeInUp 0.8s ease both;
+}
+
+.clock-container {
+  animation: fadeInUp 0.9s ease 0.1s both;
+}
+
+.search-bar {
+  animation: fadeInUp 0.9s ease 0.2s both;
+}
+
+.shortcuts-container {
+  animation: fadeInUp 0.9s ease 0.3s both;
+}
+
+.settings-panel {
+  animation: fadeIn 0.2s ease both;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 600px) {
   .main-content {
     gap: 1.25rem;
@@ -255,10 +335,12 @@ body {
   }
 }
 
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
