@@ -8,7 +8,7 @@ import { THEMES } from './theme.js';
 
 export default function App(){
   const [themeUrl,setThemeUrl] = useState(localStorage.getItem('theme')||THEMES[0].url);
-  useEffect(()=>{ document.documentElement.style.setProperty('--bg-image',`url(${themeUrl})`); localStorage.setItem('theme',themeUrl); },[themeUrl]);
+  useEffect(() => { document.documentElement.style.setProperty('--bg-image', `${themeUrl}`); localStorage.setItem('theme', themeUrl); }, [themeUrl]);
 
   return (
     <div className="app-container">
