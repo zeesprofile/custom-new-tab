@@ -951,6 +951,7 @@ body {
 }
 
 /* Weather widget on smaller screens */
+
 @media (max-width: 480px) {
   .weather-widget {
     width: calc(100% - 24px);
@@ -992,5 +993,273 @@ body {
 
   .weather-spinning {
     animation-duration: 3s;
+  }
+}
+
+/* ========================================
+   FINAL BUTTON AND SHORTCUT FORM POLISH
+   Explicitly override browser button defaults
+======================================== */
+
+/* Google search button */
+
+.search-bar .search-button,
+.search-bar button[type="submit"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 40px;
+  margin-left: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.search-bar .search-button:hover,
+.search-bar button[type="submit"]:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.27);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+}
+
+.search-bar .search-button:active,
+.search-bar button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.search-bar .search-button:focus-visible,
+.search-bar button[type="submit"]:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 3px;
+}
+
+/* Add Shortcut button */
+
+.shortcuts-container .add-shortcut-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.65rem 1.1rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.shortcuts-container .add-shortcut-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 9px 25px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.shortcuts-container .add-shortcut-btn:active {
+  transform: translateY(0);
+}
+
+/* Add/Edit Shortcut glass panel */
+
+.shortcuts-container .shortcut-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: min(360px, 90vw);
+  margin: 1.2rem auto 0;
+  padding: 1.25rem;
+  color: #fff;
+  text-align: left;
+  background: rgba(20, 20, 25, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.28);
+}
+
+.shortcuts-container .shortcut-form h3 {
+  margin: 0 0 0.15rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.shortcuts-container .shortcut-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.shortcuts-container .shortcut-form input,
+.shortcuts-container .shortcut-form input[type="text"],
+.shortcuts-container .shortcut-form input[type="url"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  outline: none;
+  box-shadow: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.shortcuts-container .shortcut-form input::placeholder {
+  color: rgba(255, 255, 255, 0.52);
+  opacity: 1;
+}
+
+.shortcuts-container .shortcut-form input:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.shortcuts-container .shortcut-form input:focus {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(185, 216, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(185, 216, 255, 0.12);
+}
+
+/* Save and Cancel buttons */
+
+.shortcuts-container .shortcut-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.shortcuts-container .shortcut-form-actions button,
+.shortcuts-container .shortcut-save-btn,
+.shortcuts-container .shortcut-cancel-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shortcuts-container .shortcut-save-btn {
+  background: rgba(70, 130, 220, 0.82);
+  border-color: rgba(145, 190, 255, 0.4);
+}
+
+.shortcuts-container .shortcut-save-btn:hover {
+  color: #fff;
+  background: rgba(70, 130, 220, 1);
+  border-color: rgba(185, 216, 255, 0.65);
+  transform: translateY(-1px);
+}
+
+.shortcuts-container .shortcut-cancel-btn {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.shortcuts-container .shortcut-cancel-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.shortcuts-container .shortcut-form-actions button:active {
+  transform: translateY(0);
+}
+
+/* Clear keyboard focus for shortcut controls */
+
+.shortcuts-container .add-shortcut-btn:focus-visible,
+.shortcuts-container .shortcut-form button:focus-visible,
+.shortcuts-container .shortcut-form input:focus-visible {
+  outline: 2px solid rgba(185, 216, 255, 0.95);
+  outline-offset: 3px;
+}
+
+/* Keep the search bar comfortable on small screens */
+
+@media (max-width: 480px) {
+  .search-bar {
+    width: min(600px, 94%);
+    padding: 0.7rem 0.85rem;
+  }
+
+  .search-bar .search-button,
+  .search-bar button[type="submit"] {
+    min-height: 38px;
+    margin-left: 0.45rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.82rem;
   }
 }

@@ -26,7 +26,11 @@ export default function SearchBar() {
         aria-label="Search Google"
       />
 
-      <button type="submit" aria-label="Search">
+      <button
+        type="submit"
+        className="search-button"
+        aria-label="Search"
+      >
         Search
       </button>
     </form>

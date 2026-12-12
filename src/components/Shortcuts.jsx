@@ -10,36 +10,11 @@ import {
 } from 'lucide-react';
 
 const DEFAULT_SHORTCUTS = [
-  {
-    id: 'google',
-    name: 'Google',
-    url: 'https://www.google.com',
-    icon: 'G',
-  },
-  {
-    id: 'youtube',
-    name: 'YouTube',
-    url: 'https://www.youtube.com',
-    icon: '▶',
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    url: 'https://github.com',
-    icon: 'GH',
-  },
-  {
-    id: 'gmail',
-    name: 'Gmail',
-    url: 'https://mail.google.com',
-    icon: 'M',
-  },
-  {
-    id: 'chatgpt',
-    name: 'ChatGPT',
-    url: 'https://chatgpt.com',
-    icon: 'AI',
-  },
+  { id: 'google', name: 'Google', url: 'https://www.google.com', icon: 'G' },
+  { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com', icon: '▶' },
+  { id: 'github', name: 'GitHub', url: 'https://github.com', icon: 'GH' },
+  { id: 'gmail', name: 'Gmail', url: 'https://mail.google.com', icon: 'M' },
+  { id: 'chatgpt', name: 'ChatGPT', url: 'https://chatgpt.com', icon: 'AI' },
 ];
 
 const STORAGE_KEY = 'customShortcuts';
@@ -47,11 +22,9 @@ const STORAGE_KEY = 'customShortcuts';
 function loadCustomShortcuts() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-
     if (!saved) return [];
 
     const parsed = JSON.parse(saved);
-
     return Array.isArray(parsed) ? parsed : [];
   } catch (err) {
     console.error('Could not load shortcuts:', err);
@@ -70,27 +43,17 @@ function normalizeUrl(value) {
 }
 
 export default function Shortcuts() {
-  const [customShortcuts, setCustomShortcuts] = useState(
-    loadCustomShortcuts
-  );
-
+  const [customShortcuts, setCustomShortcuts] = useState(loadCustomShortcuts);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
 
-  const shortcuts = [
-    ...DEFAULT_SHORTCUTS,
-    ...customShortcuts,
-  ];
+  const shortcuts = [...DEFAULT_SHORTCUTS, ...customShortcuts];
 
   function saveShortcuts(updated) {
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(updated)
-      );
-
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
       setCustomShortcuts(updated);
       setError('');
     } catch (err) {
@@ -150,10 +113,7 @@ export default function Shortcuts() {
         icon: trimmedName.charAt(0).toUpperCase(),
       };
 
-      saveShortcuts([
-        ...customShortcuts,
-        newShortcut,
-      ]);
+      saveShortcuts([...customShortcuts, newShortcut]);
     }
 
     resetForm();
@@ -184,7 +144,7 @@ export default function Shortcuts() {
         {shortcuts.map((shortcut) => (
           <div className="shortcut-item" key={shortcut.id}>
             <a
-              className="shortcut"
+              className="shortcut-card"
               href={shortcut.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -227,11 +187,11 @@ export default function Shortcuts() {
       </div>
 
       <div className="shortcut-manager">
-        <h3>
-          {editingId ? 'Edit Shortcut' : 'Add Shortcut'}
-        </h3>
+        <form className="shortcut-form" onSubmit={handleSubmit}>
+          <h3>
+            {editingId ? 'Edit Shortcut' : 'Add Shortcut'}
+          </h3>
 
-        <form onSubmit={handleSubmit}>
           <input
             type="text"
             placeholder="Website name"
@@ -248,7 +208,10 @@ export default function Shortcuts() {
           />
 
           <div className="shortcut-form-actions">
-            <button type="submit">
+            <button
+              type="submit"
+              className="shortcut-save-btn"
+            >
               {editingId ? (
                 'Save Changes'
               ) : (
@@ -262,6 +225,7 @@ export default function Shortcuts() {
             {editingId && (
               <button
                 type="button"
+                className="shortcut-cancel-btn"
                 onClick={resetForm}
               >
                 <X size={16} />
